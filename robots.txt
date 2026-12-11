@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://fpbible.github.io/Bible/sitemap.xml
+Sitemap: https://bible.allset.au/sitemap.xml
