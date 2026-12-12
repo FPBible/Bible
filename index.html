@@ -13,7 +13,7 @@
   <meta name="apple-mobile-web-app-title" content="FPBible" />
   <meta property="og:title" content="FPBible — Scripture Through Fulfillment" />
   <meta property="og:description" content="WEB text with fulfilled commentary: audience relevance, AD 30–70 horizon, New Creation now." />
-  <meta property="og:image" content="https://fpbible.github.io/Bible/images/og-light.png" />
+  <meta property="og:image" content="https://bible.allset.au/Bible/images/og-light.png" />
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-Q22N178LJ8"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-Q22N178LJ8');</script>
   <style>
@@ -391,37 +391,41 @@
     </div>
   </section>
   <section id="support">
-    <h2>Support</h2>
+    <h2>Support the work</h2>
     <div class="card">
-      <a class="kofi" href="https://ko-fi.com/B0B61QC1BU" target="_blank" rel="noopener">
-        <img src="https://storage.ko-fi.com/cdn/kofi5.png?v=3" alt="Buy Me a Coffee at ko-fi.com" />
-        <span>Support on Ko-fi</span>
-      </a>
+      <p>If this edition serves your reading, you can support continued development on Ko-fi.</p>
+      <p style="margin-top:1em"><a class="kofi" href="https://ko-fi.com/B0B61QC1BU" target="_blank" rel="noopener"><img src="https://storage.ko-fi.com/cdn/kofi2.png?v=3" alt="Support on Ko-fi"><span>Support on Ko-fi</span></a></p>
     </div>
   </section>
 </div>
+<footer>
+  <div class="wrap">
+    <p>The Fulfilled Prophecy Bible — Scripture-first, fulfilled in Christ.</p>
+    <p>World English Bible text is in the public domain. Commentary is original.</p>
+  </div>
+</footer>
 <script>
 (function(){
-  const input=document.getElementById('bookSearch');
-  const empty=document.getElementById('emptyMsg');
-  const items=document.querySelectorAll('.book-item');
-  const groups=document.querySelectorAll('.book-group');
-  if(!input)return;
-  input.addEventListener('input',function(){
-    const q=this.value.trim().toLowerCase();
-    let any=false;
+  const search = document.getElementById('bookSearch');
+  const empty = document.getElementById('emptyMsg');
+  const items = document.querySelectorAll('.book-item');
+  const groups = document.querySelectorAll('.book-group');
+  if (!search) return;
+  search.addEventListener('input', function(){
+    const q = this.value.trim().toLowerCase();
+    let visible = 0;
     items.forEach(function(el){
-      const title=(el.dataset.title||'').toLowerCase();
-      const group=(el.dataset.group||'').toLowerCase();
-      const show=!q||title.includes(q)||group.includes(q);
-      el.classList.toggle('is-hidden',!show);
-      if(show)any=true;
+      const title = (el.getAttribute('data-title') || '').toLowerCase();
+      const group = (el.getAttribute('data-group') || '').toLowerCase();
+      const match = !q || title.includes(q) || group.includes(q);
+      el.classList.toggle('is-hidden', !match);
+      if (match) visible++;
     });
     groups.forEach(function(g){
-      const visible=g.querySelectorAll('.book-item:not(.is-hidden)').length>0;
-      g.style.display=visible?'':'none';
+      const any = g.querySelector('.book-item:not(.is-hidden)');
+      g.style.display = any ? '' : 'none';
     });
-    if(empty)empty.classList.toggle('show',!any);
+    empty.classList.toggle('show', visible === 0);
   });
 })();
 </script>
